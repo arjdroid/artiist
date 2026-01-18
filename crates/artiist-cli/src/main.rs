@@ -4,6 +4,7 @@ use anyhow::Result;
 use artiist_core::{AsciiConfig, convert};
 use clap::Parser;
 use std::fs;
+use std::io::{self, Write};
 use std::path::PathBuf;
 
 #[derive(Parser, Debug)]
@@ -15,9 +16,9 @@ struct Args {
     #[arg(value_name = "INPUT")]
     input: PathBuf,
 
-    /// Output file (PDF or SVG)
+    /// Output file (optional - prints to stdout if not specified)
     #[arg(short, long, value_name = "OUTPUT")]
-    output: PathBuf,
+    output: Option<PathBuf>,
 
     /// Font to use (inconsolata, noto-sans-mono, roboto-mono)
     #[arg(long, default_value = "inconsolata")]
@@ -27,9 +28,17 @@ struct Args {
     #[arg(long, default_value = "2.0")]
     contrast: f32,
 
-    /// Output format (pdf or svg)
-    #[arg(long, default_value = "pdf")]
+    /// Output format (text, pdf, or svg)
+    #[arg(long, default_value = "text")]
     format: String,
+
+    /// Width of each character cell in pixels
+    #[arg(long, default_value = "8")]
+    cell_width: u32,
+
+    /// Height of each character cell in pixels
+    #[arg(long, default_value = "16")]
+    cell_height: u32,
 }
 
 fn main() -> Result<()> {
@@ -37,11 +46,13 @@ fn main() -> Result<()> {
 
     // Read input image
     let image_data = fs::read(&args.input)?;
-    println!("Loaded image: {}", args.input.display());
+    eprintln!("Loaded image: {}", args.input.display());
 
     // Parse configuration from arguments
     let mut config = AsciiConfig::default();
     config.contrast_exponent = args.contrast;
+    config.cell_width = args.cell_width;
+    config.cell_height = args.cell_height;
 
     // Parse font
     config.font = match args.font.as_str() {
@@ -56,22 +67,32 @@ fn main() -> Result<()> {
 
     // Parse output format
     config.output_format = match args.format.as_str() {
+        "text" | "txt" => artiist_core::config::OutputFormat::Text,
         "pdf" => artiist_core::config::OutputFormat::Pdf,
         "svg" => artiist_core::config::OutputFormat::Svg,
         _ => {
-            eprintln!("Unknown format '{}', using default (PDF)", args.format);
-            artiist_core::config::OutputFormat::Pdf
+            eprintln!("Unknown format '{}', using default (text)", args.format);
+            artiist_core::config::OutputFormat::Text
         }
     };
 
-    println!("Converting with config: {:?}", config);
+    eprintln!("Converting with config: {:?}", config);
 
     // Convert image to ASCII
     let output_data = convert(&image_data, &config)?;
 
     // Write output
-    fs::write(&args.output, output_data)?;
-    println!("Saved output to: {}", args.output.display());
+    match args.output {
+        Some(path) => {
+            fs::write(&path, &output_data)?;
+            eprintln!("Saved output to: {}", path.display());
+        }
+        None => {
+            // Print to stdout
+            io::stdout().write_all(&output_data)?;
+            println!(); // Add newline at end
+        }
+    }
 
     Ok(())
 }
