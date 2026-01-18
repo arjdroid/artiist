@@ -33,3 +33,9 @@ wasm-bindgen = "0.2"
 
 # Typst for document generation
 typst = "0.14"
+
+# k-d tree for nearest neighbor search
+kiddo = "4"
+
+# Font rendering
+ab_glyph = "0.2"
