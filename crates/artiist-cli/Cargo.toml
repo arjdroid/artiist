@@ -20,6 +20,3 @@ clap = { workspace = true }
 
 # Error handling
 anyhow = { workspace = true }
-
-# I/O
-std = []

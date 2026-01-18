@@ -5,12 +5,12 @@
 
 pub mod config;
 pub mod error;
+pub mod image;
+pub mod lookup;
+pub mod sampling;
+pub mod shape;
 
 // Core modules (to be implemented)
-// pub mod image;
-// pub mod sampling;
-// pub mod shape;
-// pub mod lookup;
 // pub mod contrast;
 // pub mod typst;
 // pub mod font;

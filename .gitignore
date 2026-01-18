@@ -1,5 +1,6 @@
 # macOS Specifics
 **/.DS_Store
+.direnv/
 
 # misc
 misc/

@@ -1,0 +1,15 @@
+[package]
+name = "artiist-wasm"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "WASM bindings for Artiist ASCII art generator"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+artiist-core = { path = "../artiist-core" }
+wasm-bindgen = { workspace = true }
