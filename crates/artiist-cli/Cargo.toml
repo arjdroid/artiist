@@ -1,0 +1,25 @@
+[package]
+name = "artiist-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "CLI for Artiist - Shape-aware ASCII art generator"
+
+[[bin]]
+name = "artiist"
+path = "src/main.rs"
+
+[dependencies]
+# Core library
+artiist-core = { path = "../artiist-core" }
+
+# CLI parsing
+clap = { workspace = true }
+
+# Error handling
+anyhow = { workspace = true }
+
+# I/O
+std = []

@@ -1,0 +1,26 @@
+[package]
+name = "artiist-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Core ASCII art conversion library with shape-aware rendering"
+
+[dependencies]
+# Image processing
+image = { workspace = true }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Error handling
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# Typst for document generation
+typst = { workspace = true }
+
+[dev-dependencies]
+# Testing utilities
