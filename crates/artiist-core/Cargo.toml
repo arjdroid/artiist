@@ -21,6 +21,10 @@ anyhow = { workspace = true }
 
 # Typst for document generation
 typst = { workspace = true }
+typst-pdf = { workspace = true }
+typst-svg = { workspace = true }
+typst-assets = { workspace = true }
+time = { workspace = true }
 
 # k-d tree for nearest neighbor search
 kiddo = { workspace = true }

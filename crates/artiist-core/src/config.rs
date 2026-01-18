@@ -9,6 +9,8 @@ pub enum OutputFormat {
     Pdf,
     /// SVG output via Typst
     Svg,
+    /// Raw ASCII text output
+    Text,
 }
 
 /// Font selection for rendering
@@ -55,7 +57,7 @@ impl Default for AsciiConfig {
             cell_width: 8,
             cell_height: 16,
             contrast_exponent: 2.0,
-            output_format: OutputFormat::Pdf,
+            output_format: OutputFormat::Text,
         }
     }
 }

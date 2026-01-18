@@ -4,16 +4,13 @@
 //! using a multi-dimensional shape vector approach for high-quality, edge-aware rendering.
 
 pub mod config;
+pub mod contrast;
 pub mod error;
 pub mod image;
 pub mod lookup;
 pub mod sampling;
 pub mod shape;
-
-// Core modules (to be implemented)
-// pub mod contrast;
-// pub mod typst;
-// pub mod font;
+pub mod typst_gen;
 
 pub use config::AsciiConfig;
 pub use error::{Error, Result};
