@@ -1,2 +1,2 @@
 # artiist
-Ascii Art Generator
+Ascii Art Generator, inspired by https://alexharri.com/blog/ascii-rendering
