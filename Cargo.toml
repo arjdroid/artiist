@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/artiist-core",
+    "crates/artiist-cli",
+    "crates/artiist-wasm",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Artiist Contributors"]
+license = "MIT"
+repository = "https://github.com/yourusername/artiist"
+
+[workspace.dependencies]
+# Core image processing
+image = "0.25"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+thiserror = "2.0"
+anyhow = "1.0"
+
+# CLI dependencies
+clap = { version = "4.5", features = ["derive"] }
+
+# WASM dependencies
+wasm-bindgen = "0.2"
+
+# Typst for document generation
+typst = "0.14"
