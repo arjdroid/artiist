@@ -11,6 +11,8 @@
   fill: rgb("#c0caf5"), // Tokyo Night Storm foreground
 )
 
+#set par(leading: 0.5em)
+
 #align(center + horizon)[
   #block(
     breakable: false,

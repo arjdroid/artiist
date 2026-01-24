@@ -32,11 +32,28 @@ artiist input.png --contrast 2.5 -o output.png
 
 Format is auto-detected from output file extension, or can be set explicitly with `--format`.
 
-## Development Usage
+## Installation
 
-clone the repository, then `nix develop` to have all the requirements available, then
+Requires [Nix](https://nixos.org/download/) for the development environment (provides Rust toolchain and dependencies).
+
 ```bash
-cargo run -p artiist-cli input.png -o output.png
+git clone https://github.com/arjdroid/artiist.git
+cd artiist
+nix develop  # or use direnv if configured
+
+# Install to ~/.cargo/bin
+cargo install --path crates/artiist-cli
+
+# Uninstall
+cargo uninstall artiist-cli
+```
+
+## Development
+
+```bash
+nix develop
+cargo run -p artiist-cli -- input.png -o output.png
+cargo test --workspace
 ```
 
 ## Todo
