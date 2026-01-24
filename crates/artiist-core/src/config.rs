@@ -9,6 +9,8 @@ pub enum OutputFormat {
     Pdf,
     /// SVG output via Typst
     Svg,
+    /// PNG output via Typst render
+    Png,
     /// Raw ASCII text output
     Text,
 }

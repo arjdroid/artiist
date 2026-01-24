@@ -28,7 +28,7 @@ struct Args {
     #[arg(long, default_value = "2.0")]
     contrast: f32,
 
-    /// Output format (text, pdf, or svg)
+    /// Output format (text, pdf, svg, or png)
     #[arg(long, default_value = "text")]
     format: String,
 
@@ -65,11 +65,27 @@ fn main() -> Result<()> {
         }
     };
 
-    // Parse output format
-    config.output_format = match args.format.as_str() {
+    // Determine output format: explicit --format takes priority, then infer from extension
+    let format_str = if args.format == "text" {
+        if let Some(ref path) = args.output {
+            match path.extension().and_then(|e| e.to_str()) {
+                Some("png") => "png",
+                Some("pdf") => "pdf",
+                Some("svg") => "svg",
+                _ => "text",
+            }
+        } else {
+            "text"
+        }
+    } else {
+        args.format.as_str()
+    };
+
+    config.output_format = match format_str {
         "text" | "txt" => artiist_core::config::OutputFormat::Text,
         "pdf" => artiist_core::config::OutputFormat::Pdf,
         "svg" => artiist_core::config::OutputFormat::Svg,
+        "png" => artiist_core::config::OutputFormat::Png,
         _ => {
             eprintln!("Unknown format '{}', using default (text)", args.format);
             artiist_core::config::OutputFormat::Text

@@ -1,7 +1,7 @@
 #set page(
-  width: 2000pt,
-  height: 2000pt,
-  margin: 0pt,
+  width: auto,
+  height: auto,
+  margin: 20pt,
   fill: rgb("#24283b"), // Tokyo Night Storm background
 )
 

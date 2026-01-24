@@ -10,6 +10,7 @@ pub mod image;
 pub mod lookup;
 pub mod sampling;
 pub mod shape;
+pub mod typst_render;
 
 pub use config::{AsciiConfig, OutputFormat};
 pub use error::{Error, Result};
@@ -70,9 +71,8 @@ pub fn convert(image_data: &[u8], config: &AsciiConfig) -> Result<Vec<u8>> {
             let output = ascii_rows.join("\n");
             Ok(output.into_bytes())
         }
-        OutputFormat::Pdf | OutputFormat::Svg => {
-            // TODO: Implement Typst output
-            Err(Error::Other("PDF/SVG output not yet implemented".to_string()))
+        OutputFormat::Pdf | OutputFormat::Svg | OutputFormat::Png => {
+            typst_render::render_typst(&ascii_rows, config.output_format)
         }
     }
 }
