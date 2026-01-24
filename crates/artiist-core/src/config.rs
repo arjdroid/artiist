@@ -44,12 +44,30 @@ pub struct AsciiConfig {
     /// Height of each character cell in pixels
     pub cell_height: u32,
 
-    /// Contrast enhancement exponent (typically 1.5-3.0)
+    /// Global contrast enhancement exponent (typically 1.5-3.0)
     /// Higher values produce more dramatic contrast
     pub contrast_exponent: f32,
 
+    /// Directional contrast enhancement exponent (typically 1.5-3.0)
+    /// Uses external sampling circles to sharpen edges at cell boundaries
+    #[serde(default = "default_directional_exponent")]
+    pub directional_exponent: f32,
+
+    /// Brightness threshold below which cells map to space (0.0-1.0)
+    /// Cells where all sampling values are below this become spaces
+    #[serde(default = "default_brightness_threshold")]
+    pub brightness_threshold: f32,
+
     /// Output format (PDF or SVG)
     pub output_format: OutputFormat,
+}
+
+fn default_directional_exponent() -> f32 {
+    2.0
+}
+
+fn default_brightness_threshold() -> f32 {
+    0.05
 }
 
 impl Default for AsciiConfig {
@@ -59,6 +77,8 @@ impl Default for AsciiConfig {
             cell_width: 8,
             cell_height: 16,
             contrast_exponent: 2.0,
+            directional_exponent: default_directional_exponent(),
+            brightness_threshold: default_brightness_threshold(),
             output_format: OutputFormat::Text,
         }
     }

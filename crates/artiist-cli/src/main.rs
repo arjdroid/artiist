@@ -24,9 +24,17 @@ struct Args {
     #[arg(long, default_value = "inconsolata")]
     font: String,
 
-    /// Contrast enhancement exponent (1.0-5.0)
+    /// Global contrast enhancement exponent (1.0-5.0)
     #[arg(long, default_value = "2.0")]
     contrast: f32,
+
+    /// Directional contrast exponent (1.0-5.0)
+    #[arg(long, default_value = "2.0")]
+    directional_contrast: f32,
+
+    /// Brightness threshold below which cells become spaces (0.0-1.0)
+    #[arg(long, default_value = "0.05")]
+    brightness_threshold: f32,
 
     /// Output format (text, pdf, svg, or png)
     #[arg(long, default_value = "text")]
@@ -51,6 +59,8 @@ fn main() -> Result<()> {
     // Parse configuration from arguments
     let mut config = AsciiConfig::default();
     config.contrast_exponent = args.contrast;
+    config.directional_exponent = args.directional_contrast;
+    config.brightness_threshold = args.brightness_threshold;
     config.cell_width = args.cell_width;
     config.cell_height = args.cell_height;
 

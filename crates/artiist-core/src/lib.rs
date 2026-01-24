@@ -54,8 +54,15 @@ pub fn convert(image_data: &[u8], config: &AsciiConfig) -> Result<Vec<u8>> {
                 &mut sampling_vec,
                 &external_samples,
                 config.contrast_exponent,
-                0.5, // directional strength
+                config.directional_exponent,
             );
+
+            // Dark areas below threshold map to space
+            let max_val = sampling_vec.iter().cloned().fold(0.0f32, f32::max);
+            if max_val < config.brightness_threshold {
+                row_chars.push(' ');
+                continue;
+            }
 
             // Find nearest character
             let ch = lookup.find_nearest(&sampling_vec);
@@ -112,8 +119,47 @@ mod tests {
         assert!(result.is_ok());
 
         let output = String::from_utf8(result.unwrap()).unwrap();
-        // Black image should produce mostly space or low-density characters
-        assert!(!output.is_empty());
+        // Black image (value=0) is below brightness threshold → all spaces
+        for ch in output.chars() {
+            assert!(
+                ch == ' ' || ch == '\n',
+                "Black image should only contain spaces, found '{}'",
+                ch
+            );
+        }
+    }
+
+    #[test]
+    fn test_convert_near_black_image() {
+        let config = AsciiConfig::default();
+        // Value 10 → ~0.039 normalized, below default threshold of 0.05
+        let image_data = create_test_image(80, 80, 10);
+
+        let result = convert(&image_data, &config);
+        assert!(result.is_ok());
+
+        let output = String::from_utf8(result.unwrap()).unwrap();
+        for ch in output.chars() {
+            assert!(
+                ch == ' ' || ch == '\n',
+                "Near-black image (value=10) should be all spaces, found '{}'",
+                ch
+            );
+        }
+    }
+
+    #[test]
+    fn test_convert_medium_gray_produces_characters() {
+        let config = AsciiConfig::default();
+        // Value 128 → ~0.5 normalized, well above threshold
+        let image_data = create_test_image(80, 80, 128);
+
+        let result = convert(&image_data, &config);
+        assert!(result.is_ok());
+
+        let output = String::from_utf8(result.unwrap()).unwrap();
+        let has_non_space = output.chars().any(|ch| ch != ' ' && ch != '\n');
+        assert!(has_non_space, "Medium gray image should produce non-space characters");
     }
 
     #[test]

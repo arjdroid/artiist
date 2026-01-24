@@ -32,5 +32,12 @@ artiist input.png --contrast 2.5 -o output.png
 
 Format is auto-detected from output file extension, or can be set explicitly with `--format`.
 
+## Development Usage
+
+clone the repository, then `nix develop` to have all the requirements available, then
+```bash
+cargo run -p artiist-cli input.png -o output.png
+```
+
 ## Todo
-- [ ] fix contrast issues, right now seems like black background isn't considered whitespace
+- [ ] Elm frontend with WASM bindings to run this in the browser not just CLI

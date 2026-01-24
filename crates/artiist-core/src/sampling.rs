@@ -41,15 +41,15 @@ impl SamplingCircle {
 ///
 /// The circles are slightly staggered to provide better coverage.
 pub const INTERNAL_CIRCLES: [SamplingCircle; NUM_INTERNAL_CIRCLES] = [
-    // Top row (y = 0.17)
-    SamplingCircle::new(0.25, 0.17, 0.20),  // [0] top-left
-    SamplingCircle::new(0.75, 0.17, 0.20),  // [1] top-right
-    // Middle row (staggered, y = 0.50)
-    SamplingCircle::new(0.25, 0.50, 0.20),  // [2] middle-left
-    SamplingCircle::new(0.75, 0.50, 0.20),  // [3] middle-right
-    // Bottom row (y = 0.83)
-    SamplingCircle::new(0.25, 0.83, 0.20),  // [4] bottom-left
-    SamplingCircle::new(0.75, 0.83, 0.20),  // [5] bottom-right
+    // Top row - left lowered, right raised for staggering
+    SamplingCircle::new(0.25, 0.17 + 0.04, 0.20),  // [0] top-left (lowered)
+    SamplingCircle::new(0.75, 0.17 - 0.04, 0.20),  // [1] top-right (raised)
+    // Middle row - left lowered, right raised
+    SamplingCircle::new(0.25, 0.50 + 0.04, 0.20),  // [2] middle-left (lowered)
+    SamplingCircle::new(0.75, 0.50 - 0.04, 0.20),  // [3] middle-right (raised)
+    // Bottom row - left lowered, right raised
+    SamplingCircle::new(0.25, 0.83 + 0.04, 0.20),  // [4] bottom-left (lowered)
+    SamplingCircle::new(0.75, 0.83 - 0.04, 0.20),  // [5] bottom-right (raised)
 ];
 
 /// The 10 external sampling circles for directional contrast enhancement
